@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at center, #01020a, #000);
+    overflow: hidden;
+    color: white;
+}
+
+/* 🌌 BACKGROUND */
+#stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* 🖱 CURSOR */
+.cursor-dot {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    pointer-events: none;
+}
+
+.cursor-glow {
+    position: fixed;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2), transparent 60%);
+    filter: blur(30px);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 99;
+}
+
+/* NAV */
+.nav {
+    position: relative;
+    z-index: 5;
+    padding: 25px 40px;
+    opacity: 0.8;
+    letter-spacing: 2px;
+}
+
+/* LAYOUT */
+.cards {
+    position: relative;
+    z-index: 5;
+
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+/* 🌈 COSMIC CARDS */
+.card {
+    width: 300px;
+    height: 360px;
+
+    padding: 28px;
+
+    border-radius: 26px;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: flex-end;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(22px);
+
+    color: rgba(255,255,255,0.9);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    transform-style: preserve-3d;
+
+    transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+/* 🌌 COLORS */
+.card:nth-child(1) {
+    background: rgba(255, 80, 200, 0.12);
+    box-shadow: 0 0 40px rgba(255, 80, 200, 0.25);
+}
+
+.card:nth-child(2) {
+    background: rgba(0, 200, 255, 0.12);
+    box-shadow: 0 0 40px rgba(0, 200, 255, 0.25);
+}
+
+.card:nth-child(3) {
+    background: rgba(120, 255, 180, 0.12);
+    box-shadow: 0 0 40px rgba(120, 255, 180, 0.25);
+}
+
+/* 🔦 LIGHT FIELD */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -60%;
+
+    background: radial-gradient(
+        circle at var(--x, 50%) var(--y, 50%),
+        rgba(255,255,255,0.35),
+        transparent 60%
+    );
+
+    filter: blur(14px);
+    opacity: 0;
+    transition: 0.15s;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+/* TEXT */
+.card p {
+    position: relative;
+    z-index: 2;
+
+    font-size: 16px;
+    line-height: 1.6;
+
+    text-shadow: 0 0 10px rgba(255,255,255,0.15);
+    opacity: 0.9;
+}
+
+/* HOVER */
+.card:hover {
+    transform: translateY(-18px) scale(1.05);
+}
